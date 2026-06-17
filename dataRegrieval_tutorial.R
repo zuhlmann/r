@@ -37,21 +37,38 @@ rm(list=ls())
 
 
 # 2026 February Leaburg Stage Ht
-t = (seq(as.Date("2007/10/01"), as.Date("2025/10/01"), "years"))
+gage_id_leaburg = "USGS-1416390"
+gage_id_tolt = "USGS-12148300"
+gage_id = gage_id_tolt
+t_leaburg = (seq(as.Date("2007/10/01"), as.Date("2025/10/01"), "years"))
+t_tolt = (seq(as.Date("2019/10/01"), as.Date("2020/10/01"), "years"))
+t = t_tolt
 for (i in 1:(length(t)-1)){
+  print(i)
   begin = t[i]
   end = t[i+1]
   print(begin, end)
-  gage_ht <-read_waterdata_continuous(monitoring_location_id="USGS-14163900",
-                                      parameter_code=c("00065"),
+  gage_ht <-read_waterdata_continuous(monitoring_location_id=gage_id,
+                                      parameter_code=c("00060"),
                                       time = c(begin, end))
   if (exists('alldfs')){
     alldfs <- rbind(alldfs, gage_ht)
   } else {
     alldfs <- gage_ht
   }
-  # write.csv(gage_ht, paste0(r"{C:\Box\MCM USERS\3.0 - Employees\zuhlmann\temporary\mckenzie_usgs_r_test/data_mckenzie_2008}", end, ".csv"),col.names=TRUE)
-  }
+  t2 = paste0(r"{E:/tolt/add_2026/gage_8300/gage_12148300_discharge_00060}", substr(end,1,4), ".csv")
+  write.csv(gage_ht, t2, col.names=True)
+  # write.csv(gage_ht, paste0(r"{C:\Box\MCM USERS\3.0 - Employees\zuhlmann\temporary\mckenzie_usgs_r_test/data_mckenzie_}", substr(end,1,5), ".csv"),col.names=TRUE)
+}
 
-write.csv(alldfs, paste0(r"{C:\Box\MCM USERS\3.0 - Employees\zuhlmann\temporary\mckenzie_usgs_r_test/data_mckenzie2.csv}"),col.names=TRUE)
+# write.csv(alldfs, paste0(r"{C:\Box\MCM USERS\3.0 - Employees\zuhlmann\temporary\mckenzie_usgs_r_test/data_mckenzie2.csv}"),col.names=TRUE)
 
+begin = as.Date("2025/10/01")
+end = as.Date("2026/04/01")
+gage_ht_2026 <-read_waterdata_continuous(monitoring_location_id=gage_id,
+                                    parameter_code=c("00060"),
+                                    time = c(begin, end))
+fname2026 = paste0(r"{E:/tolt/add_2026/gage_8300/gage_12148300_discharge_00060}", substr(end,1,4), ".csv")
+write.csv(gage_ht_2026, fname2026, col.names=True)
+
+read_waterdata_parameter_codes('00065')
